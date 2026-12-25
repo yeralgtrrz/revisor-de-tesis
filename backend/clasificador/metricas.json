@@ -1,0 +1,30 @@
+{
+  "umbral": 0.95,
+  "metricas": {
+    "tesis": {
+      "entrenamiento": 40,
+      "prueba": 5,
+      "validación": 5
+    },
+    "ejemplos": {
+      "entrenamiento": 7986,
+      "validación": 995,
+      "prueba": 1021
+    },
+    "epoca_exportada": 10,
+    "validacion": {
+      "exactitud": 0.995,
+      "adicionales_detectados": 11,
+      "adicionales_correctos": 11,
+      "adicionales_esperados": 11,
+      "precision_adicional": 1.0
+    },
+    "prueba": {
+      "exactitud": 0.9941,
+      "adicionales_detectados": 8,
+      "adicionales_correctos": 8,
+      "adicionales_esperados": 11,
+      "precision_adicional": 1.0
+    }
+  }
+}

@@ -1,0 +1,169 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="flujo-tesis" name="Flujo de trabajo tesis">
+    <mxGraphModel dx="1200" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="&lt;b&gt;Flujo de trabajo: revisor de tesis&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;" vertex="1" parent="1">
+          <mxGeometry x="300" y="-30" width="320" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inicio" value="PDF / Word" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="20" width="200" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n1" value="&lt;b&gt;[1] Extracción&lt;/b&gt;&lt;br&gt;PyMuPDF / python-docx&lt;br&gt;&lt;i&gt;texto por página&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="300" y="100" width="320" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n2" value="&lt;b&gt;[2] Limpieza + títulos + secciones&lt;/b&gt;&lt;br&gt;reglas, regex, rapidfuzz" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="300" y="210" width="320" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n3" value="&lt;b&gt;[3] Clasificador de secciones&lt;/b&gt;&lt;br&gt;RoBERTa-BNE ajustado&lt;br&gt;&lt;i&gt;etiqueta + confianza&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="300" y="320" width="320" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n4" value="&lt;b&gt;[4] Fragmentación&lt;/b&gt;&lt;br&gt;spaCy, ~300 palabras con solapamiento" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="300" y="430" width="320" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n5" value="&lt;b&gt;[5] Vectorizador&lt;/b&gt;&lt;br&gt;multilingual-e5-base&lt;br&gt;&lt;i&gt;texto → vector&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="300" y="540" width="320" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n6" value="&lt;b&gt;[6] Base vectorial&lt;/b&gt;&lt;br&gt;ChromaDB / FAISS&lt;br&gt;&lt;i&gt;guarda: tesis revisada + tesis buenas + reglamento&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="300" y="650" width="320" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n7" value="&lt;b&gt;[7] Recuperación (RAG)&lt;/b&gt;&lt;br&gt;por cada criterio busca los&lt;br&gt;fragmentos más cercanos" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="300" y="760" width="320" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n8" value="&lt;b&gt;[8] Verificador de coherencia (NLI)&lt;/b&gt;&lt;br&gt;XLM-RoBERTa&lt;br&gt;&lt;i&gt;objetivos ↔ conclusiones, problema ↔ objetivo general&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="300" y="870" width="320" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n9" value="&lt;b&gt;[9] Juez (Llama)&lt;/b&gt;&lt;br&gt;recibe: sección + rúbrica + fragmentos + hallazgos&lt;br&gt;&lt;i&gt;devuelve JSON: cumple / no cumple / justificación / sugerencia&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="300" y="980" width="320" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="n10" value="&lt;b&gt;[10] Agregador&lt;/b&gt;&lt;br&gt;puntajes + informe&lt;br&gt;&lt;i&gt;las reglas duras mandan sobre el LLM&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1110" width="320" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="fin" value="Informe final" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="1230" width="200" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Cajas laterales -->
+        <mxCell id="hallazgos" value="&lt;b&gt;hallazgos_reglas&lt;/b&gt;&lt;br&gt;reglas verificables" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="740" y="210" width="200" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="refs" value="&lt;b&gt;Tesis buenas + reglamento&lt;/b&gt;&lt;br&gt;material de referencia" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="20" y="645" width="200" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rubrica" value="&lt;b&gt;Rúbrica (JSON)&lt;/b&gt;&lt;br&gt;criterios por sección" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="20" y="985" width="200" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="nota" value="&lt;b&gt;Nota&lt;/b&gt;&lt;br&gt;Las etapas 5 a 7 son opcionales si hay pocas tesis: se puede usar el reglamento y 2 o 3 ejemplos fijos dentro del prompt de Llama." style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="740" y="500" width="220" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- Leyenda -->
+        <mxCell id="leg0" value="&lt;b&gt;Leyenda&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="100" width="100" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg1" value="Código / reglas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="125" width="130" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg2" value="Modelo de IA (encoder)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="160" width="130" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg3" value="Base vectorial / RAG" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="195" width="130" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg4" value="LLM (Llama)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="230" width="130" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg5" value="Salida / informe" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="265" width="130" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- Flechas del flujo principal -->
+        <mxCell id="e0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="inicio" target="n1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="solo secciones dudosas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="n5" target="n6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="n6" target="n7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="n7" target="n8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="n8" target="n9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="n9" target="n10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="n10" target="fin">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Flechas laterales -->
+        <mxCell id="s1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="n2" target="hallazgos">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="refs" target="n6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="rubrica" target="n9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="fragmentos recuperados" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="n7" target="n9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="795"/>
+              <mxPoint x="700" y="1004"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s5" value="hallazgos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="hallazgos" target="n9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="990" y="245"/>
+              <mxPoint x="990" y="1036"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s6" value="prioridad" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;fontSize=11;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="hallazgos" target="n10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="266"/>
+              <mxPoint x="1030" y="1145"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
